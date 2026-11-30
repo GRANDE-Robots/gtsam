@@ -42,7 +42,7 @@ These are used in Jacobian and Hessian factors:
 - High-performance container types (FastSet, FastMap, etc.) optimized for GTSAM (unclear whether still relevant for recent c++ compilers)
 - [DSFMap.h](DSFMap.h) - Disjoint Set Forest implementation using maps for union-find operations
 - [DSFVector.h](DSFVector.h) - Disjoint Set Forest implementation using vectors for better performance
-- [TreeTraversal.h](TreeTraversal.h) - Tree traversal algorithms and utilities for factor graphs
+- [ForestTraversal.h](ForestTraversal.h) - Tree traversal algorithms and utilities for factor graphs
 - [ConcurrentMap.h](ConcurrentMap.h) - Thread-safe concurrent map implementation
 
 ## Debugging and Development Tools
@@ -53,11 +53,11 @@ These are used in Jacobian and Hessian factors:
 
 ## Sampling and Statistics
 - [WeightedSampler.h](WeightedSampler.h) - Weighted random sampling utilities for Monte Carlo methods
-- [sampler.h](sampler.h) - General sampling utilities and random number generation
+- [Sampler.h](../linear/Sampler.h) - Draws Gaussian samples from a diagonal noise model
 
 ## Graph Algorithms
-- [Kruskal.h](Kruskal.h) - Kruskal's algorithm for minimum spanning trees in factor graphs
-- [BTree.h](BTree.h) - Balanced tree implementation for efficient storage and retrieval
+- [kruskal.h](../inference/kruskal.h) - Kruskal's algorithm for minimum spanning trees in factor graphs
+- [BTree.h](../../gtsam_unstable/base/BTree.h) - Balanced tree implementation for efficient storage and retrieval
 
 ## Type System and Traits
 - [types.h](types.h) - Common type definitions, aliases, and forward declarations
@@ -65,8 +65,8 @@ These are used in Jacobian and Hessian factors:
 - [Testable.h](Testable.h) - Base class and concept for objects that can be tested for equality
 
 ## Serialization Support
-- [SerializationBase.h](SerializationBase.h) - Base serialization functionality for saving/loading objects
-- [StdOptionalSerialization.h](StdOptionalSerialization.h) - Serialization support for std::optional types
+- [serialization.h](serialization.h) - Base serialization functionality for saving/loading objects
+- [std_optional_serialization.h](std_optional_serialization.h) - Serialization support for std::optional types
 
 ## Memory Management and Performance
 - [utilities.h](utilities.h) - General utility functions, memory management helpers, and common operations

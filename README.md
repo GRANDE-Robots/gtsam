@@ -23,12 +23,13 @@ CMake options.
 
 ## What is GTSAM?
 
-GTSAM is a C++ library that implements smoothing and
-mapping (SAM) in robotics and vision, using Factor Graphs and Bayes
-Networks as the underlying computing paradigm rather than sparse
-matrices.
-
-
+```mermaid
+flowchart LR
+    F["Measurement and prior factors"] --> G["Factor graph"]
+    G --> S["Nonlinear optimizer"]
+    X["Initial variable values"] --> S
+    S --> V["Estimated poses, landmarks or other variables"]
+```
 
 <!-- Main CI Badges (develop branch) -->
 | CI Status | Platform | Compiler |
@@ -184,3 +185,5 @@ GTSAM is open source under the BSD license, see the [`LICENSE`](LICENSE) and [`L
 Please see the [`examples/`](examples) directory and the [`USAGE`](USAGE.md) file for examples on how to use GTSAM.
 
 GTSAM was developed in the lab of [Frank Dellaert](http://www.cc.gatech.edu/~dellaert) at the [Georgia Institute of Technology](http://www.gatech.edu), with the help of many contributors over the years, see [THANKS](THANKS.md).
+
+For changes to this fork’s guides, follow the [GRANDE documentation guide](https://github.com/GRANDE-Robots/grande/blob/ros2/grande/docs/documentation.md).

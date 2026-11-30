@@ -5,7 +5,7 @@ The `slam` module provides a collection of factors, constraints, utilities, and 
 ## Core Factors
 
 These are fundamental factor types often used as building blocks in SLAM.
--   [PriorFactor](doc/PriorFactor.ipynb) : A prior factor acting only on the rotation component of a pose variable.
+-   [PriorFactor](../nonlinear/doc/PriorFactor.ipynb) : Constrains a variable to a prior value with a noise model. For a pose rotation alone see [PoseRotationPrior](doc/PoseRotationPrior.ipynb).
 -   [BetweenFactor](doc/BetweenFactor.ipynb) : Represents relative measurements between two poses or other Lie group variables (e.g., derived from [odometry](https://en.wikipedia.org/wiki/Odometry)).
 
 ## Visual SLAM/SfM Factors

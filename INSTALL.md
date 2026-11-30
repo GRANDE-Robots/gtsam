@@ -376,7 +376,7 @@ sudo apt update
 sudo apt-get install autoconf automake autoconf-archive ninja-build build-essential -y
 ```
 
-On Windows, see [the Prerequisites section earlier](#Prerequisites).
+On Windows, see [the Prerequisites section earlier](#prerequisites).
 
 On Mac, install Python dependencies + ninja:
 
