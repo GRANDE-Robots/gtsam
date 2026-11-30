@@ -38,31 +38,33 @@ Matrix23 matrix{{1.0, 2.0, 3.0},
 
 ### Header-Wrapper Parameter Name Matching
 
-If you add a C++ function to a `.i` file to expose it to the wrapper, you must ensure that the parameter names match exactly between the declaration in the header file and the declaration in the `.i`. Similarly, if you change any parameter names in a wrapped function in a header file, or change any parameter names in a `.i` file, you must change the corresponding function in the other file to reflect those changes. 
-
-This includes inherited functions wrapped in `.i` files. If `Pose2` inherits `logmap` from `LieGroup` (in `Lie.h`) and wraps `logmap`, `Pose2.logmap` in the `.i` needs to have the same parameter names as the function definition in `Lie.h`. 
-
-> [!IMPORTANT]
-> The Doxygen documentation from the C++ will not carry over into the Python docstring if the parameter names do not match exactly!
-
-If you encounter any functions that do not meet this criterion, please submit a PR to make them match.
+Match parameter names exactly in the C++ declaration and the `.i` interface so Doxygen carries the documentation into the Python docstring. Rename both together. For inherited methods, use the declaring base class as the reference, for example `LieGroup::logmap` in `Lie.h` when wrapping `Pose2.logmap`.
 
 ## Wrapper Maintenance: How to fix C++ GTSAM functions not showing up in Python
 
-The GTSAM Python wrapper is created using the [wrap](https://github.com/borglab/wrap) library ([docs](https://github.com/borglab/wrap/blob/master/DOCS.md)). The following brief guide is intended to help users extend the GTSAM wrapper themselves if necessary.
+First build and import the unmodified Python bindings on your platform. [Installation](INSTALL.md) · [Python build instructions](python/README.md)
 
-The Python wrapper for a class is defined in the `*.i` interface file present in the same directory as the class. For example, the wrapper for `gtsam/geometry/Pose3.h` is defined in `gtsam/geometry/geometry.i`; for `gtsam/navigation/ImuFactor.h`, it's `gtsam/navigation/navigation.i`, etc. With that knowledge and following these steps, you can manipulate your local clone of GTSAM and rebuild the Python package with your custom extended bindings.
+```mermaid
+flowchart LR
+    H["Find the C++ declaration"] --> I["Add its signature to the matching .i class"]
+    I --> B["Rebuild GTSAM with Python bindings"]
+    B --> P["Reinstall the Python package"]
+    P --> V["Import gtsam and check the method"]
+```
 
-1. Follow steps to clone, build, and install GTSAM with Python bindings on your OS, to be sure that you can do so before changing the source code. See [INSTALL.md](INSTALL.md) and the [Python README.md](python/README.md).
-2. Identify which folder your problem class is in and the corresponding interface file.
-3. Edit the interface file to include your desired functions from C++. Largely, this consists of simply copying the function signature into the appropriate class of the `.i`, but you also must make sure that everything is explicitly referenced (e.g. with `gtsam::`, `Eigen::`). In some cases, such as with Vectors or Jacobians, you may have to change a return type or argument type. In such situations, let the similar code in the `.i` be your guide. Commonly, `VectorN` can be changed to `gtsam::Vector`.
-4. Rebuild GTSAM with Python bindings and reinstall the Python package.
-5. At this point, your function should be available after `import gtsam`.
+| C++ declaration | Interface file |
+| --- | --- |
+| `gtsam/geometry/Pose3.h` | `gtsam/geometry/geometry.i` |
+| `gtsam/navigation/ImuFactor.h` | `gtsam/navigation/navigation.i` |
+
+Qualify types with their namespaces, such as `gtsam::` or `Eigen::`. Follow neighboring declarations for supported vector and Jacobian types. For example, a fixed-size `VectorN` may need `gtsam::Vector` in the interface. [Wrapper syntax](https://github.com/borglab/wrap/blob/master/DOCS.md)
 
 ### Possible remaining issues
 
-- If the C++ library compiled before the interface change but generated wrapper code does not, first check the new declaration for missing namespaces, semicolons, and unsupported types. Also verify that CMake selected the intended Python interpreter and that stale generated output is not being reused. See the [wrap docs](https://github.com/borglab/wrap/blob/master/DOCS.md) for syntax guidelines.
-- If the new function won't show up in Python, make sure you have properly reinstalled the Python package. You might need to `pip uninstall` before reinstalling. On Windows, you might need to recopy the `.pyd` files and then rebuild as mentioned in the Windows installation instructions.
+| Symptom | Check |
+| --- | --- |
+| Generated wrapper fails to compile | Namespaces, semicolons and supported types in the new declaration. Verify CMake's Python interpreter and regenerate stale output. |
+| Import succeeds but the method is missing | Verify you reinstalled the rebuilt package for that interpreter. An old install may need uninstalling first. On Windows, recopy the rebuilt `.pyd` files and follow the platform rebuild steps. |
 
 ## Windows
 
