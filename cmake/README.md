@@ -88,7 +88,7 @@ Defines a function for generating a config file so your project may be found wit
 | [GtsamBuildTypes.cmake](GtsamBuildTypes.cmake) | Defines Gtsam Build Types CMake configuration. | CMake | [cmake/CMakeLists.txt](CMakeLists.txt) |
 | [GtsamMakeConfigFile.cmake](GtsamMakeConfigFile.cmake) | Defines Gtsam Make Config File CMake configuration. | CMake | [cmake/CMakeLists.txt](CMakeLists.txt) |
 | [GtsamPrinting.cmake](GtsamPrinting.cmake) | Defines Gtsam Printing CMake configuration. | CMake | [cmake/CMakeLists.txt](CMakeLists.txt) |
-| [GtsamTesting.cmake](GtsamTesting.cmake) | Defines Gtsam Testing CMake configuration. | CMake | [cmake/CMakeLists.txt](CMakeLists.txt); [GtsamTestingObsolete.cmake](obsolete/GtsamTestingObsolete.cmake) |
+| [GtsamTesting.cmake](GtsamTesting.cmake) | Defines Gtsam Testing CMake configuration. | CMake | [cmake/CMakeLists.txt](CMakeLists.txt) |
 | [HandleAllocators.cmake](HandleAllocators.cmake) | Defines Handle Allocators CMake configuration. | CMake | [CMakeLists.txt](../CMakeLists.txt) |
 | [HandleBoost.cmake](HandleBoost.cmake) | Defines Handle Boost CMake configuration. | CMake | [CMakeLists.txt](../CMakeLists.txt); [README.md](../README.md) |
 | [HandleCCache.cmake](HandleCCache.cmake) | Defines Handle CCache CMake configuration. | CMake | [CMakeLists.txt](../CMakeLists.txt) |
@@ -116,4 +116,3 @@ Defines a function for generating a config file so your project may be found wit
 | [cmake_uninstall.cmake.in](cmake_uninstall.cmake.in) | Templates the generated cmake_uninstall.cmake configuration. | None | None |
 | [dllexport.h.in](dllexport.h.in) | Templates the generated dllexport.h configuration. | None | [cmake/CMakeLists.txt](CMakeLists.txt); [gtsam/CMakeLists.txt](../gtsam/CMakeLists.txt); [gtsam_unstable/CMakeLists.txt](../gtsam_unstable/CMakeLists.txt) |
 | [example_cmake_find_gtsam/](example_cmake_find_gtsam/README.md) | Indexes this maintained subfolder. | None | Developers |
-| [obsolete/](obsolete/README.md) | Indexes this maintained subfolder. | None | Developers |
