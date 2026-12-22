@@ -81,3 +81,6 @@ timing/pypose_ba/run_frank_benchmark.py
 timing/pypose_ba/test_benchmark_cli.py
 artifacts/
 build-tbb/
+
+# Claude Code's local folder (session settings and worktrees): never committed.
+.claude/
